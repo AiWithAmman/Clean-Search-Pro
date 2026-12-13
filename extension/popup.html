@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Clean Search Pro</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--ink:#17301f;--mute:#5d7265;--cream:#fff6e4;--green:#2f9e56;--red:#ff6b57}
+  body{width:340px;height:580px;overflow:hidden;display:flex;flex-direction:column;background:var(--cream);color:var(--ink);font:13px/1.35 ui-rounded,"Nunito","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+  .header{display:flex;justify-content:space-between;align-items:center;padding:14px 20px 4px;flex-shrink:0}
+  .logo-name{font-size:14px;font-weight:800}
+  .master-toggle-wrap,.status-left,.section-title-wrap{display:flex;align-items:center;gap:8px}
+  .master-label{font-size:11px;font-weight:700}
+  .scroll-area{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#cdbf9f transparent}
+  #scene{display:block;width:340px;height:210px}
+  .status-bar{text-align:center;padding:0 20px 14px}
+  .stats-right{display:flex;flex-direction:column;align-items:center}
+  .stat:first-child{font-size:23px;font-weight:800;letter-spacing:-.3px}
+  .stat:last-child{color:var(--mute)}
+  .status-left{justify-content:center;margin-top:6px;font-size:11px;color:var(--mute);white-space:nowrap}
+  .status-engine{overflow:hidden;text-overflow:ellipsis;max-width:240px}
+  .status-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0}
+  .status-dot.off{background:var(--red)}
+  .list{padding:0 14px 16px}
+  .section{margin-top:12px}
+  .section:first-child{margin-top:0}
+  .section-title{display:block;font-weight:800;padding:0 6px 5px}
+  .panel{background:#fff;border-radius:20px;padding:3px 16px}
+  .toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0}
+  .toggle-row+.toggle-row{border-top:1px solid #f0eadc}
+  .toggle-info{display:flex;flex-direction:column}
+  .toggle-name{font-weight:700}
+  .toggle-desc{font-size:11px;color:var(--mute)}
+  .tog{position:relative;width:38px;height:22px;flex-shrink:0}
+  .tog input{position:absolute;opacity:0;width:0;height:0}
+  .tog-slider{position:absolute;inset:0;border-radius:22px;background:#d8d5cc;cursor:pointer;transition:background .15s}
+  .tog-slider::before{content:"";position:absolute;width:18px;height:18px;left:2px;top:2px;border-radius:50%;background:#fff;transition:transform .2s cubic-bezier(.3,1.6,.6,1)}
+  .tog input:checked+.tog-slider{background:var(--green)}
+  .tog input:checked+.tog-slider::before{transform:translateX(16px)}
+  .tog input:focus-visible+.tog-slider,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+  a{color:var(--ink);font-weight:700;text-decoration:underline;cursor:pointer}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  body.is-disabled .list{opacity:.5;pointer-events:none}
+  .reload-note{display:none;text-align:center;padding:5px;color:var(--mute)}
+  .reload-note.show{display:block}
+  .footer{display:flex;justify-content:space-between;padding:9px 20px;border-top:1px solid #efe3c6;font-size:11px;color:var(--mute);flex-shrink:0}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="header">
+  <div class="logo-area"><span class="logo-name">Clean Search Pro</span></div>
+  <div class="master-toggle-wrap"><span class="master-label" id="master-label">ON</span>
+    <label class="tog"><input type="checkbox" id="master-toggle" aria-label="Turn blocking on or off" checked><span class="tog-slider"></span></label></div>
+</div>
+<div class="scroll-area">
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="status-bar">
+  <div class="stats-right">
+    <div class="stat">Yum, <span class="stat-num" id="session-count">0</span> bits of junk eaten</div>
+    <div class="stat"><span class="stat-num" id="total-count">0</span> since we met</div>
+  </div>
+  <div class="status-left"><div class="status-dot" id="status-dot"></div><span class="status-engine"><span id="engine-label">—</span></span></div>
+</div>
+<div class="list">
+
+<div class="section"><div class="section-header"><div class="section-title-wrap"><span class="section-title">Blocking</span></div></div>
+<div class="panel">
+<div class="toggle-row" id="row-blockAiOverview"><div class="toggle-info"><span class="toggle-name">Block AI Overview</span><span class="toggle-desc">AI answer box above results</span></div><label class="tog"><input type="checkbox" data-key="blockAiOverview" aria-label="Block AI Overview" checked><span class="tog-slider"></span></label></div>
+<div class="toggle-row" id="row-blockSponsoredAds"><div class="toggle-info"><span class="toggle-name">Block ads</span><span class="toggle-desc">On every website</span></div><label class="tog"><input type="checkbox" data-key="blockSponsoredAds" aria-label="Block ads" checked><span class="tog-slider"></span></label></div>
+</div>
+</div>
+</div>
+</div>
+<div class="reload-note" id="reload-note"><a id="reload-link">Reload tab</a> to apply changes fully</div>
+<div class="footer"><button class="reload-btn" id="reload-btn">↻ Reload tab</button><span class="footer-right" id="version-label">v1.1.0</span></div>
+<script src="popup.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

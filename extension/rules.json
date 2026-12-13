@@ -1,0 +1,53 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "block"
+    },
+    "condition": {
+      "requestDomains": [
+        "doubleclick.net",
+        "googlesyndication.com",
+        "googleadservices.com",
+        "adtrafficquality.google",
+        "amazon-adsystem.com",
+        "adnxs.com",
+        "pubmatic.com",
+        "rubiconproject.com",
+        "openx.net",
+        "criteo.com",
+        "criteo.net",
+        "casalemedia.com",
+        "3lift.com",
+        "media.net",
+        "adsrvr.org",
+        "taboola.com",
+        "outbrain.com",
+        "scripts.mediavine.com",
+        "exchange.mediavine.com",
+        "smartadserver.com",
+        "sharethrough.com",
+        "sonobi.com",
+        "kargo.com",
+        "sovrn.com",
+        "lijit.com",
+        "33across.com",
+        "gumgum.com",
+        "connatix.com",
+        "seedtag.com",
+        "undertone.com"
+      ],
+      "domainType": "thirdParty",
+      "resourceTypes": [
+        "script",
+        "sub_frame",
+        "xmlhttprequest",
+        "image",
+        "media",
+        "ping",
+        "other"
+      ]
+    }
+  }
+]
