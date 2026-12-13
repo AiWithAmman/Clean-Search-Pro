@@ -1,4 +1,4 @@
-const state = { enabled: true, features: { blockAiOverview: true, blockSponsoredAds: true } };
+const state = { enabled: true, features: { blockAiOverview: true, blockSponsoredAds: true, blockPopups: true } };
 const $ = id => document.getElementById(id);
 
 function render() {

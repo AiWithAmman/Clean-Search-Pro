@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Clean Search Pro",
-  "version": "1.1.0",
-  "description": "Block ads and AI Overviews for cleaner search results.",
+  "version": "1.2.0",
+  "description": "Block ads, cookie banners, newsletter popups and AI Overviews.",
   "permissions": [
     "storage",
     "activeTab",
@@ -14,7 +14,8 @@
         "<all_urls>"
       ],
       "js": [
-        "content.js"
+        "content.js",
+        "popups.js"
       ],
       "run_at": "document_start"
     }
