@@ -1,6 +1,6 @@
 # Clean Search Pro
 
-A free Chrome extension that blocks ads and hides AI answers in search.
+A free Chrome extension that blocks ads, closes popups and hides AI answers.
 
 - `extension/`: load this folder unpacked in `chrome://extensions`
 - `site/`: landing page and privacy policy (set this as the Vercel root directory)

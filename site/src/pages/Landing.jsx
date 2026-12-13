@@ -6,6 +6,7 @@ const STORE_URL = "";
 
 const features = [
   ["Blocks ads", "Stops common ad networks from loading and hides the empty boxes they leave behind."],
+  ["Closes popups", "Rejects or hides cookie banners and gets newsletter popups out of your way."],
   ["Hides AI answers", "Removes the AI answer box on supported search engines, so results come first."],
   ["One switch", "Turn it off any time. He takes a nap until you turn it back on."],
 ];
@@ -16,7 +17,7 @@ const Landing = () => (
     <header className="hero">
       <div className="wrap intro">
         <h1>Ads? He eats them.</h1>
-        <p>A free Chrome extension that blocks ads and hides AI answers in your search results.</p>
+        <p>A free Chrome extension that blocks ads, closes popups and hides AI answers.</p>
         {STORE_URL ? (
           <a className="button" href={STORE_URL} data-testid="hero-cta-install">Add to Chrome</a>
         ) : (
@@ -40,7 +41,7 @@ const Landing = () => (
     </section>
     <section className="wrap doc">
       <h2>Stays on your computer</h2>
-      <p>No account, no analytics, no tracking. The extension keeps your two settings and a block count in Chrome.</p>
+      <p>No account, no analytics, no tracking. The extension keeps your settings and a block count in Chrome.</p>
     </section>
     <Footer />
   </div>
