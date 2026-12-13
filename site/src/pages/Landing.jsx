@@ -1,5 +1,6 @@
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
+import Stage from "../components/Stage";
 
 const STORE_URL = "";
 
@@ -12,8 +13,8 @@ const features = [
 const Landing = () => (
   <div className="site" data-testid="landing-page">
     <Nav />
-    <header className="wrap hero">
-      <div>
+    <header className="hero">
+      <div className="wrap intro">
         <h1>Ads? He eats them.</h1>
         <p>A free Chrome extension that blocks ads and hides AI answers in your search results.</p>
         {STORE_URL ? (
@@ -22,7 +23,7 @@ const Landing = () => (
           <p data-testid="hero-coming-soon"><b>Coming soon to the Chrome Web Store.</b></p>
         )}
       </div>
-      <img src="/icon.svg" alt="A round green mascot, smiling" />
+      <Stage />
     </header>
     <section className="band">
       <div className="wrap">
