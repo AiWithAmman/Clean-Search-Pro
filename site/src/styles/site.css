@@ -1,0 +1,21 @@
+.site{--ink:#17301f;--mute:#4f6456;--cream:#fff6e4;--green:#7bd88f;--red:#ff6b57;min-height:100vh;background:var(--cream);color:var(--ink);font:17px/1.6 ui-rounded,"Nunito",system-ui,sans-serif}
+.site *{box-sizing:border-box}
+.wrap{max-width:960px;margin:0 auto;padding:0 24px}
+.site a{color:inherit}
+.site h1,.site h2{line-height:1.1;letter-spacing:-.02em;margin:0 0 16px;font-weight:800}
+.site h1{font-size:clamp(40px,7vw,68px)}
+.site h2{font-size:28px;margin-top:40px}
+.site p{margin:0 0 14px}
+.top,.bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:20px;padding-bottom:20px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;text-decoration:none}
+.brand img{width:34px;height:34px}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:32px;padding-top:56px;padding-bottom:72px}
+.hero img{width:100%;max-width:320px;justify-self:center}
+.button{display:inline-block;background:var(--ink);color:var(--cream)!important;border-radius:40px;padding:13px 26px;font-weight:800;margin-top:10px}
+.band{background:var(--green);padding:40px 0 56px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border-radius:22px;padding:22px}
+.card b{display:block;margin-bottom:6px}
+.doc{max-width:720px;padding-bottom:56px}
+.bottom{border-top:1px solid #e8d9b4;font-size:14px;color:var(--mute)}
+@media (max-width:720px){.hero,.cards{grid-template-columns:1fr}.hero img{max-width:220px}}
